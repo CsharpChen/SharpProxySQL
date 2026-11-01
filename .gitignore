@@ -1,0 +1,53 @@
+# ============================================================
+# 后端 / 仓库级忽略规则（前端见 frontend/.gitignore）
+# ============================================================
+
+# ---------- 系统与编辑器 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vs/
+.vscode/
+.idea/
+*.swp
+*.suo
+*.user
+*.userosscache
+
+# ---------- .NET 构建产物 ----------
+[Bb]in/
+[Oo]bj/
+publish/
+artifacts/
+TestResults/
+*.nupkg
+*.snupkg
+*.pfx
+*.snk
+
+# ---------- 运行期数据（SQLite、备份、锁文件） ----------
+src/SharpProxySQL.Api/data/
+
+# ---------- 运行期日志 ----------
+src/SharpProxySQL.Api/logs/
+[Ll]ogs/
+*.log
+
+# ---------- 加密主密钥与本地密钥存储 ----------
+src/SharpProxySQL.Api/secrets/
+
+# ---------- 本地覆盖配置 / 环境变量 ----------
+appsettings.*.local.json
+*.local.json
+.env
+.env.*
+!.env.example
+
+# ---------- 临时目录 ----------
+.tmp/
+
+# ---------- 前端兜底（详细规则在 frontend/.gitignore） ----------
+frontend/node_modules/
+frontend/dist/
+/src/SharpProxySQL.Api/wwwroot
+/publish.*

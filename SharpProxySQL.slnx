@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SharpProxySQL.Api/SharpProxySQL.Api.csproj" />
+    <Project Path="src/SharpProxySQL.Core/SharpProxySQL.Core.csproj" />
+    <Project Path="src/SharpProxySQL.Data/SharpProxySQL.Data.csproj" />
+    <Project Path="src/SharpProxySQL.MySql/SharpProxySQL.MySql.csproj" />
+    <Project Path="src/SharpProxySQL.Proxy/SharpProxySQL.Proxy.csproj" />
+  </Folder>
+</Solution>

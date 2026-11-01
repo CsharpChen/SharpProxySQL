@@ -1,0 +1,16 @@
+// 布局尺寸：侧栏展开/折叠、顶栏高度、页面间距
+$sidebar-width: 232px;
+$sidebar-collapsed-width: 64px;
+$header-height: 60px;
+$page-gap: 18px;
+
+// 语义色：与设计 7 章高亮指标配色一致（正常绿 / 异常红 / 告警黄 / 坐标蓝）
+$color-success: #67c23a;
+$color-danger: #f56c6c;
+$color-warning: #e6a23c;
+$color-primary: #409eff;
+
+// 圆角梯度：面板/卡片用 lg，局部容器用 md，标签类用 sm
+$radius-lg: 14px;
+$radius-md: 10px;
+$radius-sm: 6px;

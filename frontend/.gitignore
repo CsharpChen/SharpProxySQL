@@ -1,0 +1,29 @@
+# ---------- 依赖 ----------
+node_modules/
+
+# ---------- 构建产物 ----------
+dist/
+dist-ssr/
+
+# ---------- 缓存 ----------
+.vite/
+.cache/
+coverage/
+
+# ---------- 日志 ----------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- 本地环境变量（示例文件除外） ----------
+.env
+.env.*
+!.env.example
+*.local
+
+# ---------- 编辑器与系统 ----------
+.DS_Store
+.idea/

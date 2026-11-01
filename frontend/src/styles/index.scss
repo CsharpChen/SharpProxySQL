@@ -1,0 +1,296 @@
+@use './variables.scss' as *;
+
+// 亮色主题变量：业务组件统一引用 --app-*，页面内不要写死颜色
+:root {
+  --app-bg: #f4f6fa;
+  --app-panel: #ffffff;
+  --app-panel-soft: #f8fafc;
+  --app-border: #e5e9f2;
+  --app-text: #1f2d3d;
+  --app-text-secondary: #64748b;
+  --app-sidebar-bg: #0f1b2d;
+  --app-sidebar-bg-soft: #16263d;
+  --app-sidebar-text: #a9b7c9;
+  --app-sidebar-active: #ffffff;
+  --app-header-bg: rgba(255, 255, 255, 0.86);
+  --app-shadow: 0 8px 24px rgba(15, 27, 45, 0.06);
+  --app-code-bg: #0f1b2d;
+  --app-grid-line: rgba(64, 158, 255, 0.06);
+}
+
+// 暗色主题变量：由 theme store 在 <html> 上切换 .dark 生效
+html.dark {
+  --app-bg: #0b1220;
+  --app-panel: #111b2b;
+  --app-panel-soft: #162235;
+  --app-border: #24344c;
+  --app-text: #e5edf7;
+  --app-text-secondary: #93a4ba;
+  --app-sidebar-bg: #0a1321;
+  --app-sidebar-bg-soft: #101d30;
+  --app-sidebar-text: #8fa3bd;
+  --app-header-bg: rgba(17, 27, 43, 0.88);
+  --app-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --app-code-bg: #0a1321;
+  --app-grid-line: rgba(64, 158, 255, 0.1);
+}
+
+// 全局基础：盒模型、全屏高度、字体与滚动条
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  background: var(--app-bg);
+  color: var(--app-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--el-color-primary);
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--app-border);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+// 通用工具类：等宽字体与页面容器
+.mono {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+// 页面骨架：页头 / 面板 / 工具栏，各业务页复用
+.page-container {
+  padding: $page-gap 22px 28px;
+  max-width: 1560px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  .page-title {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: 0.2px;
+  }
+
+  .page-desc {
+    margin: 0;
+    color: var(--app-text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+.panel {
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  border-radius: $radius-lg;
+  box-shadow: var(--app-shadow);
+}
+
+.panel + .panel {
+  margin-top: $page-gap;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--app-border);
+
+  .panel-title {
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-sub {
+    font-size: 12px;
+    color: var(--app-text-secondary);
+  }
+}
+
+.panel-body {
+  padding: 18px 20px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--app-border);
+
+  .toolbar-spacer {
+    flex: 1;
+  }
+}
+
+// 统计条与空态占位
+.stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 12px 20px;
+  margin-bottom: $page-gap;
+  font-size: 13px;
+  color: var(--app-text-secondary);
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  border-radius: $radius-md;
+
+  strong {
+    color: var(--app-text);
+    font-size: 15px;
+    margin-right: 4px;
+  }
+
+  .stat-divider {
+    width: 1px;
+    align-self: stretch;
+    background: var(--app-border);
+  }
+}
+
+.empty-block {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--app-text-secondary);
+
+  .empty-title {
+    font-size: 16px;
+    color: var(--app-text);
+    margin: 14px 0 6px;
+    font-weight: 600;
+  }
+
+  .empty-desc {
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+}
+
+// 页面级提示、SQL 文本与提示色块（danger/warning/success 复用 hint-box）
+.page-scope-alert {
+  margin-bottom: $page-gap;
+}
+
+.sql-text {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.text-muted {
+  color: var(--app-text-secondary);
+}
+
+.hint-box {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: $radius-md;
+  background: rgba(64, 158, 255, 0.08);
+  border: 1px solid rgba(64, 158, 255, 0.18);
+  color: var(--app-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.danger-box {
+  background: rgba(245, 108, 108, 0.08);
+  border-color: rgba(245, 108, 108, 0.25);
+}
+
+.warning-box {
+  background: rgba(230, 162, 60, 0.1);
+  border-color: rgba(230, 162, 60, 0.3);
+}
+
+.success-box {
+  background: rgba(103, 194, 58, 0.08);
+  border-color: rgba(103, 194, 58, 0.25);
+}
+
+// Element Plus 局部覆盖：卡片/表格/弹窗跟随 --app-* 主题变量
+.el-card {
+  --el-card-border-radius: #{$radius-lg};
+  border-color: var(--app-border);
+  background: var(--app-panel);
+}
+
+.el-table {
+  --el-table-border-color: var(--app-border);
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: var(--app-panel-soft);
+  --el-table-header-text-color: var(--app-text-secondary);
+}
+
+.el-table .slow-row > td.el-table__cell {
+  background: rgba(245, 108, 108, 0.07);
+}
+
+.el-dialog {
+  border-radius: 14px;
+}
+
+.el-drawer__header {
+  margin-bottom: 8px;
+}
+
+.el-tag {
+  border-radius: 5px;
+}
+
+.el-button + .el-button {
+  margin-left: 0;
+}
+
+.el-form--inline .el-form-item {
+  margin-right: 12px;
+}
+
+.el-descriptions__label {
+  width: 140px;
+}
+
+@media (max-width: 900px) {
+  .page-container {
+    padding: 14px;
+  }
+  .page-header {
+    flex-direction: column;
+  }
+}
