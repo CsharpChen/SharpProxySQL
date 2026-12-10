@@ -10,6 +10,9 @@
 
 ---
 
+安装教程 https://blog.cxywb.com/index.php/archives/3/
+使用教程 https://blog.cxywb.com/index.php/archives/15/
+
 ## 功能特性
 
 | 模块 | 说明 |
